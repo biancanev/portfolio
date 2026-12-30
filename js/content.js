@@ -18,56 +18,18 @@ const SITE = {
   intro: "I'm an EECS student at UC Berkeley. I work on chips from RTL to GDSII, the boards that carry them, and the devices inside them.",
   email: "ryan.kwong.04@berkeley.edu",
   github: "https://github.com/biancanev",
-  linkedin: "", // paste a URL and the link appears
+  linkedin: "https://www.linkedin.com/in/ryan-kw0ng/", // paste a URL and the link appears
   resume: "Resume_Generic_RTL.pdf",
 
   // true  = photo slots without a photo show as empty footprints
   // false = they are hidden (use this if you go live before adding photos)
   showEmptyPhotoSlots: true,
 
-  portrait: { src: "", alt: "Portrait of Ryan Kwong", caption: "Portrait" },
+  portrait: { src: "images/headshot.jpg", alt: "Portrait of Ryan Kwong", caption: "Portrait" },
 
   // id: used in links, no spaces. short: label on the hero board (about 12 characters).
   // specs: optional [value, label] pairs. links: optional { label, url } list.
   projects: [
-    {
-      id: "riscv",
-      short: "RISC-V CPU",
-      title: "130nm RISC-V CPU",
-      org: "",
-      specs: [["3-stage", "RV32I pipeline"], ["4KB", "L1 cache"], ["SKY130", "PDK"]],
-      points: [
-        "Designed and implemented a 3-stage pipelined RISC-V RV32I processor with 4KB L1 cache in Verilog with full ISA and F extension support with BIOS, UART, and memory-mapped I/O peripherals for Xilinx FPGA prototyping, enabling external serial communication.",
-        "Synthesized design targeting the SKY130 PDK and performed place-and-route in Cadence Innovus to generate a complete ASIC floorplan, including power distribution network planning and clock tree synthesis.",
-        "Drove area and timing closure across the RTL-to-GDSII flow by iterating on floorplan macro placement, pin assignment, and routing congestion to meet frequency targets.",
-      ],
-      tags: ["Verilog", "Cadence Innovus", "SKY130 PDK", "Xilinx FPGA"],
-      links: [],
-      photos: [
-        { src: "images/ASIC_pipeline_v2.png", alt: "pipeline", caption: "Pipeline diagram" },
-        { src: "images/asic_par.png", alt: "par", caption: "Innovus floorplan" },
-        { src: "", alt: "", caption: "FPGA prototype" },
-      ],
-    },
-    {
-      id: "levitas",
-      short: "LeviTAS PCB",
-      title: "LeviTAS MEMS Accelerometer PCB",
-      org: "",
-      specs: [["4-layer", "PCB in KiCad"], ["6-axis", "MEMS accelerometer"], ["pF-level", "capacitance sensing"]],
-      points: [
-        "Designed a 4-layer PCB for a 6-axis MEMS accelerometer in KiCad, covering schematic capture, component selection, floorplanning, and routing.",
-        "Designed the electrical architecture for picofarad-level capacitance sensing, with LC-tank front ends feeding TI FDC2112 converters read by an RP2350, plus a high-voltage electrode driver built around a MAX5716 DAC.",
-        "Kept parasitic capacitance on the sense traces low by keeping electrode-to-tank traces short, routing differential pairs symmetrically, and keeping high-voltage drive lines away from sensitive analog nodes.",
-      ],
-      tags: ["KiCad", "RP2350", "FDC2112", "MAX5716"],
-      links: [],
-      photos: [
-        { src: "images/levitas_demo.mp4", alt: "demo", caption: "Assembled board demo" },
-        { src: "images/levitas_layout.png", alt: "layout", caption: "Layout in KiCad" },
-        { src: "images/levitas_3d.png", alt: "3d", caption: "3D Model" },
-      ],
-    },
     {
       id: "scum",
       short: "SCuM SoC",
@@ -80,12 +42,50 @@ const SITE = {
         "Developed C firmware to deliver the boot sequence as ISO 15693 NFC packets carrying TileLink transactions. Verified boot with FPGA-based signal processing.",
         "Used probe station to characterize power, antenna and oscillator performance by sweeping voltages and measuring output waveforms via SoC bumps.",
       ],
-      tags: ["C", "FPGA", "TileLink", "Probe station"],
+      tags: ["Bringup", "Characterization", "FPGA", "Python", "C", "Oscilloscope"],
       links: [],
       photos: [
         { src: "images/probe.png", alt: "probe", caption: "Probe station setup" },
         { src: "images/fpga_uart_tsi.png", alt: "fpga_uart", caption: "FPGA test harness - Wireless boot via NFC" },
         { src: "images/mod_demod.jpg", alt: "mod/demod", caption: "Oscillator waveforms" },
+      ],
+    },
+    {
+      id: "levitas",
+      short: "LeviTAS PCB",
+      title: "LeviTAS MEMS Accelerometer PCB",
+      org: "Berkeley Sensor and Actuator Center",
+      specs: [["4-layer", "PCB in KiCad"], ["6-axis", "MEMS accelerometer"], ["pF-level", "capacitance sensing"]],
+      points: [
+        "Designed a 4-layer PCB for a 6-axis MEMS accelerometer in KiCad, covering schematic capture, component selection, floorplanning, and routing.",
+        "Designed the electrical architecture for picofarad-level capacitance sensing, with LC-tank front ends feeding TI FDC2112 converters read by an RP2350, plus a high-voltage electrode driver built around a MAX5716 DAC.",
+        "Kept parasitic capacitance on the sense traces low by keeping electrode-to-tank traces short, routing differential pairs symmetrically, and keeping high-voltage drive lines away from sensitive analog nodes.",
+      ],
+      tags: ["PCB Design", "KiCad", "Schematic", "Layout", "Capacitive Sensing"],
+      links: [],
+      photos: [
+        { src: "images/levitas_demo.mp4", alt: "demo", caption: "Assembled board demo" },
+        { src: "images/levitas_layout.png", alt: "layout", caption: "Layout in KiCad" },
+        { src: "images/levitas_3d.png", alt: "3d", caption: "3D Model" },
+      ],
+    },
+    {
+      id: "riscv",
+      short: "RISC-V CPU",
+      title: "130nm RISC-V CPU",
+      org: "",
+      specs: [["3-stage", "RV32I pipeline"], ["4KB", "L1 cache"], ["SKY130", "PDK"]],
+      points: [
+        "Designed and implemented a 3-stage pipelined RISC-V RV32I processor with 4KB L1 cache in Verilog with full ISA and F extension support with BIOS, UART, and memory-mapped I/O peripherals for Xilinx FPGA prototyping, enabling external serial communication.",
+        "Synthesized design targeting the SKY130 PDK and performed place-and-route in Cadence Innovus to generate a complete ASIC floorplan, including power distribution network planning and clock tree synthesis.",
+        "Drove area and timing closure across the RTL-to-GDSII flow by iterating on floorplan macro placement, pin assignment, and routing congestion to meet frequency targets.",
+      ],
+      tags: ["Verilog", "Cadence Genus/Innovus", "Cadence Virtuoso", "Xilinx FPGA", "SKY130 PDK"],
+      links: [],
+      photos: [
+        { src: "images/fpga_cpu_block_diagram.svg", alt: "pipeline", caption: "Pipeline diagram" },
+        { src: "images/asic_par.png", alt: "par", caption: "Innovus floorplan" },
+        { src: "", alt: "", caption: "FPGA prototype" },
       ],
     },
   ],
@@ -98,7 +98,7 @@ const SITE = {
       company: "Tetramem",
       role: "Device Engineering Intern",
       place: "San Jose, CA",
-      start: "2026-05",
+      start: "2026-06",
       end: "present",
       result: { before: "29%", after: "<1%", label: "memristor retention bit error rate" }, // optional
       points: [
@@ -133,7 +133,7 @@ const SITE = {
       short: "BS",
       schoolShort: "UC Berkeley", // timeline label
       date: "2026-12",
-      expected: true, // set to false once the degree is awarded
+      expected: false, // set to false once the degree is awarded
       gpa: "3.7/4.0",
       courses: ["Digital Design (ASIC & FPGA Lab)", "Linear Integrated Circuits", "Microelectronics"],
     },
