@@ -44,19 +44,23 @@ img{max-width:100%;display:block}
 .skip{position:absolute;left:-999px;z-index:9;background:var(--gold);padding:12px}
 .skip:focus{left:8px;top:8px}
 
-nav{position:sticky;top:0;z-index:5;display:flex;gap:clamp(14px,2.4vw,32px);align-items:center;background:var(--deep);color:var(--on);padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));font-size:15.5px}
+nav{height:50px;box-sizing:border-box;position:sticky;top:0;z-index:5;display:flex;gap:clamp(14px,2.4vw,32px);align-items:center;background:var(--deep);color:var(--on);padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));font-size:15.5px}
 nav a{text-decoration:none;padding:11px 0;min-height:44px;border-bottom:3px solid transparent}
 nav a:hover{border-color:var(--pad)}
 nav .home{margin-right:auto;font:600 19px/1.2 var(--head)}
 
-header{background:var(--mask);color:var(--on);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,5.5vw,88px);align-items:center;overflow:clip;padding-block:clamp(48px,6vw,88px)!important;position:relative}
+header{min-height:calc(100vh - 50px);min-height:calc(100svh - 50px);box-sizing:border-box;grid-template-rows:1fr auto;background:var(--mask);color:var(--on);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(12px,2.5vh,28px) clamp(40px,5.5vw,88px);align-items:center;overflow:clip;padding-block:clamp(28px,min(6vw,8vh),88px) 14px!important;position:relative}
 header>*{position:relative}
 #copper{position:absolute;inset:0;pointer-events:none}
 #copper svg{display:block;width:100%;height:100%}
 #copper circle{fill:var(--mask);stroke:var(--pad)}
+/* Scroll hint: sits at the bottom of the first screen, fades once the page moves (site.js adds .gone) */
+#more{grid-column:1/-1;justify-self:center;position:sticky;bottom:14px;z-index:2;display:grid;justify-items:center;gap:4px;padding:8px 18px;border-radius:12px;background:var(--mask);font-weight:600;font-size:15px;line-height:1.2;text-decoration:none;transition:opacity .3s,visibility .3s}
+#more svg{width:28px;fill:none;stroke:var(--pad);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#more.gone{opacity:0;visibility:hidden}
 #intro{font-size:clamp(18px,1.7vw,21px);line-height:1.5;max-width:32em;margin-top:22px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.actions a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid;border-radius:99px;font-weight:600;text-decoration:none}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.actions a{display:inline-flex;align-items:center;min-height:46px;padding:0 clamp(13px,1.2vw,17px);border:2px solid;border-radius:99px;font-weight:600;text-decoration:none}
 .actions a:first-child{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 .actions a:hover{background:var(--on);border-color:var(--on);color:var(--mask)}
 
@@ -71,7 +75,7 @@ header>*{position:relative}
 .themes input:checked~span{font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .themes label:has(:focus-visible){outline:3px solid var(--pad);outline-offset:2px}
 
-#board svg{display:block;width:100%;max-height:max(68vh,420px);overflow:visible;font-family:var(--head)}
+#board svg{display:block;width:100%;max-height:max(68vh,360px);overflow:visible;font-family:var(--head)}
 .net path{fill:none;stroke:var(--trace);stroke-width:var(--w,4);stroke-linejoin:round}
 .net .pulse{stroke:var(--pad);stroke-dasharray:26 600;stroke-dashoffset:26;opacity:0}
 .part{cursor:pointer}
@@ -81,6 +85,8 @@ header>*{position:relative}
 @media(prefers-reduced-motion:no-preference){
   .net .pulse{opacity:1;animation:run 5s linear infinite}
   .net .far{animation:far var(--t) linear infinite}
+  #more svg{animation:nudge 1.6s ease-in-out infinite}
+  @keyframes nudge{50%{transform:translateY(5px)}}
   @keyframes far{0%{stroke-dashoffset:var(--from)}85%,100%{stroke-dashoffset:var(--to)}}
   @keyframes run{0%{stroke-dashoffset:26}35%,100%{stroke-dashoffset:-420}}
 }
@@ -176,15 +182,17 @@ dialog button{min-height:44px;padding:0 20px;font:600 16px "IBM Plex Sans",sans-
   header,.project,.project:nth-child(even),.job,#skills{grid-template-columns:minmax(0,1fr)}
   .project .gallery{order:2}
   .job .gallery{max-width:460px}
-  #board svg{max-height:none}
+  #board svg{max-height:max(330px,calc(100svh - 540px))}
   #copper{display:none}
-  header{gap:clamp(24px,4vw,64px);padding-block:clamp(28px,4vw,56px)!important}
+  header{gap:clamp(12px,2.5vh,28px);grid-template-rows:auto 1fr auto;padding-block:clamp(20px,4vw,56px) 14px!important}
 }
 @media(max-width:560px){
   nav{justify-content:space-between;gap:10px}
   nav .home{display:none}
+  /* the board runs past the first screen here, so the hint fades it out instead of sitting on a chip */
+  #more{justify-self:stretch;margin-inline:-5vw;bottom:0;padding:44px 0 12px;border-radius:0;background:linear-gradient(transparent,var(--mask) 44px)}
   .gallery figure:not(:first-child):not(:last-child:nth-child(even)) .slot small{display:none}
   .sig{grid-template-columns:minmax(0,1fr);gap:4px}
   .clk span,.axis span{display:none}
 }
-@media print{nav,#copper,.themes,#board,.slot,#wave{display:none}}
+@media print{header{min-height:0}nav,#more,#copper,.themes,#board,.slot,#wave{display:none}}

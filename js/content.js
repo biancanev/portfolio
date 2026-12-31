@@ -15,7 +15,7 @@
 
 const SITE = {
   name: "Ryan Kwong",
-  intro: "I'm an EECS student at UC Berkeley. I work on chips from RTL to GDSII, the boards that carry them, and the devices inside them.",
+  intro: "I'm an EECS graduate from UC Berkeley. I work on chips from RTL to GDSII, the boards that carry them, and the devices inside them.",
   email: "ryan.kwong.04@berkeley.edu",
   github: "https://github.com/biancanev",
   linkedin: "https://www.linkedin.com/in/ryan-kw0ng/", // paste a URL and the link appears
@@ -60,6 +60,7 @@ const SITE = {
         "Designed a 4-layer PCB for a 6-axis MEMS accelerometer in KiCad, covering schematic capture, component selection, floorplanning, and routing.",
         "Designed the electrical architecture for picofarad-level capacitance sensing, with LC-tank front ends feeding TI FDC2112 converters read by an RP2350, plus a high-voltage electrode driver built around a MAX5716 DAC.",
         "Kept parasitic capacitance on the sense traces low by keeping electrode-to-tank traces short, routing differential pairs symmetrically, and keeping high-voltage drive lines away from sensitive analog nodes.",
+        "Implemented PD control architecture for the 6-DoF proof and measured error between the commanded and sensed position.",
       ],
       tags: ["PCB Design", "KiCad", "Schematic", "Layout", "Capacitive Sensing"],
       links: [],
@@ -85,7 +86,7 @@ const SITE = {
       photos: [
         { src: "images/fpga_cpu_block_diagram.svg", alt: "pipeline", caption: "Pipeline diagram" },
         { src: "images/asic_par.png", alt: "par", caption: "Innovus floorplan" },
-        { src: "", alt: "", caption: "FPGA prototype" },
+        { src: "images/fpga_pynq.png", alt: "pynq", caption: "FPGA board" },
       ],
     },
   ],
@@ -98,7 +99,7 @@ const SITE = {
       company: "Tetramem",
       role: "Device Engineering Intern",
       place: "San Jose, CA",
-      start: "2026-06",
+      start: "2026-05",
       end: "present",
       result: { before: "29%", after: "<1%", label: "memristor retention bit error rate" }, // optional
       points: [

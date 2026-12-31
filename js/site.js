@@ -108,7 +108,7 @@ const drawCopper = () => {
   };
 
   // keep clear of the text and everything on the board
-  for (const el of [$("name").parentElement, ...document.querySelectorAll("#board rect, #board text, #board path:not(.pulse)")]) {
+  for (const el of [$("name").parentElement, $("more"), ...document.querySelectorAll("#board rect, #board text, #board path:not(.pulse)")]) {
     const r = el.getBoundingClientRect(), m = 1.5 * p;
     for (let x = Math.ceil((r.left - o.left - m) / p); x * p <= r.right - o.left + m; x++)
       for (let y = Math.ceil((r.top - o.top - m) / p); y * p <= r.bottom - o.top + m; y++) used.add(key(x, y));
@@ -166,6 +166,11 @@ const drawCopper = () => {
   });
 };
 drawCopper();
+// scroll hint: gone once the page moves, back again at the very top
+const hint = () => $("more").classList.toggle("gone", scrollY > 8);
+addEventListener("scroll", hint, { passive: true });
+hint();
+
 const copperSize = new ResizeObserver(drawCopper);
 copperSize.observe($("top"));
 copperSize.observe($("name").parentElement);
